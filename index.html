@@ -4,295 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Match Nova</title>
-
-<!-- ===== POPUNDER AD ===== -->
 <script data-cfasync="false" src="https://capitalhospitals.org/1/b487ae4135f098686fd6ae164ab3609d"></script>
-
-<link rel="preconnect" href="https://otte.cache.aiv-cdn.net">
-<link rel="dns-prefetch" href="https://otte.cache.aiv-cdn.net">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shaka-player@5.2.4/dist/controls.css">
-
 <style>
-*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; -webkit-user-select:none; user-select:none; }
-:root { --bg-dark:#0a0c10; --surface-dark:#14161c; --card-bg:#1e2129; --border-light:#2f3340; --text-primary:#f0f2f5; --text-secondary:#9aa1b0; --prime-blue:#FF7A00; --live-red:#e53935; --upcoming-gold:#ffb74d; }
-body { font-family:'Inter',sans-serif; background:var(--bg-dark); color:var(--text-primary); overflow-x:hidden; min-height:100vh; }
-#overlay { position:fixed; inset:0; background:var(--bg-dark); z-index:9999; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:16px; }
-.loading-spinner { border:3px solid rgba(255,255,255,.1); border-top:3px solid var(--prime-blue); border-radius:50%; width:44px; height:44px; animation:spin .8s linear infinite; }
-@keyframes spin { to { transform:rotate(360deg); } }
-#overlay p { color:var(--text-secondary); font-size:13px; letter-spacing:.5px; text-align:center; font-weight:500; }
-.sky-header { display:flex; align-items:center; justify-content:space-between; background:var(--surface-dark); padding:10px 16px; border-bottom:1px solid var(--border-light); position:sticky; top:0; z-index:100; gap:12px; flex-wrap:nowrap; }
-.sky-logo { display:flex; align-items:center; gap:6px; font-weight:900; font-size:1.25rem; line-height:1; letter-spacing:-0.3px; color:var(--text-primary); text-decoration:none; flex-shrink:0; white-space:nowrap; }
-.sky-logo .material-icons { color:var(--prime-blue); font-size:24px; }
-.sky-logo .logo-text { font-weight:900; text-transform:uppercase; }
-.search-wrapper { flex:1; min-width:0; max-width:460px; position:relative; display:flex; align-items:center; }
-.search-wrapper .material-icons { position:absolute; left:11px; color:var(--text-secondary); font-size:18px; pointer-events:none; }
-.search-input { width:100%; background:#0f1117; border:1px solid var(--border-light); border-radius:30px; padding:7px 28px 7px 34px; color:var(--text-primary); font-size:.82rem; font-family:inherit; outline:none; user-select:auto; -webkit-user-select:auto; }
-.search-input:focus { border-color:var(--prime-blue); box-shadow:0 0 0 3px rgba(255,122,0,.18); }
-.search-clear { position:absolute; right:10px; background:transparent; border:none; color:var(--text-secondary); cursor:pointer; display:none; align-items:center; justify-content:center; padding:0; }
-.search-clear .material-icons { position:static; font-size:16px; }
-.container { max-width:1440px; margin:0 auto; padding:24px; }
-.category-filter-wrapper { position:relative; margin-bottom:20px; }
-.category-filter { display:flex; gap:10px; overflow-x:auto; padding:4px 2px 10px 2px; scroll-behavior:smooth; scrollbar-width:thin; scrollbar-color:var(--border-light) transparent; }
-.category-filter::-webkit-scrollbar { height:6px; }
-.category-filter::-webkit-scrollbar-thumb { background:var(--border-light); border-radius:10px; }
-.category-btn { background:var(--surface-dark); border:1px solid var(--border-light); padding:8px 18px; border-radius:40px; display:flex; align-items:center; gap:8px; font-weight:500; cursor:pointer; color:var(--text-secondary); font-size:.85rem; white-space:nowrap; flex-shrink:0; }
-.category-btn.active { background:var(--prime-blue); border-color:var(--prime-blue); color:#fff; }
-.category-btn .material-icons { font-size:18px; }
-.grid-layout { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:24px; margin-top:8px; }
-.sky-card { background:var(--card-bg); border-radius:20px; overflow:hidden; border:1px solid var(--border-light); display:flex; flex-direction:column; cursor:pointer; text-decoration:none; color:inherit; }
-.sky-card:hover { transform:translateY(-4px); box-shadow:0 12px 28px rgba(0,0,0,.4); border-color:var(--prime-blue); }
-.sky-card-media { height:140px; background:#14161c; display:flex; align-items:center; justify-content:center; position:relative; padding:16px; }
-.sky-card-media img { max-width:100%; max-height:100%; object-fit:contain; filter:drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
-.sky-category, .sky-language { position:absolute; bottom:10px; background:rgba(0,0,0,.7); backdrop-filter:blur(4px); padding:3px 10px; border-radius:30px; font-size:.72rem; display:flex; align-items:center; gap:4px; color:#e0e0e0; z-index:2; }
-.sky-category { left:10px; } .sky-language { right:10px; }
-.sky-status { position:absolute; top:10px; left:10px; padding:3px 10px; border-radius:30px; font-size:.7rem; font-weight:700; text-transform:uppercase; background:var(--live-red); color:#fff; z-index:2; }
-.sky-status.upcoming { background:var(--upcoming-gold); color:#000; }
-.sky-card-content { padding:16px; background:var(--card-bg); display:flex; flex-direction:column; flex-grow:1; justify-content:space-between; gap:12px; border-top:1px solid var(--border-light); }
-.channel-title { font-weight:700; font-size:.95rem; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.channel-time { font-size:.75rem; text-align:center; color:var(--text-secondary); }
-.watch-btn { width:100%; background:var(--prime-blue); border:none; padding:10px; border-radius:40px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; color:#fff; font-size:.9rem; }
-.watch-btn.upcoming-btn { background:#2f3340; color:#ffb74d; }
-#pc { position:fixed; inset:0; background:#000; display:none; align-items:center; justify-content:center; z-index:9998; }
-video { width:100%; height:100%; object-fit:contain; background:#000; }
-video.mode-fill { object-fit:fill; } video.mode-cover { object-fit:cover; }
-#status { position:fixed; top:max(14px,env(safe-area-inset-top)); right:12%; z-index:9999; display:flex; align-items:center; gap:7px; padding:6px 15px 6px 11px; background:rgba(10,12,16,.92); border:1px solid var(--border-light); font-size:11.5px; border-radius:24px; pointer-events:none; opacity:0; white-space:nowrap; max-width:calc(100vw - 32px); overflow:hidden; }
-#status.show { opacity:1; }
-.st-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; display:inline-block; }
-#status.ok .st-dot { background:var(--prime-blue); } #status.live .st-dot { background:#22d3a0; animation:dot-pulse 2s ease-in-out infinite; } #status.warn .st-dot { background:var(--upcoming-gold); animation:dot-pulse 1s ease-in-out infinite; } #status.err .st-dot { background:var(--live-red); }
-@keyframes dot-pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.55)} }
-.sp-btn { background:transparent!important; border:none!important; cursor:pointer!important; padding:0 8px!important; opacity:.75; display:flex; align-items:center; justify-content:center; height:100%; min-width:36px; color:#fff!important; }
-.sp-fit-btn { padding:0 7px!important; min-width:auto!important; }
-.fit-pill { font-size:10px; font-weight:700; padding:3px 7px; border-radius:4px; border:1.5px solid rgba(255,255,255,.28); color:rgba(255,255,255,.8); white-space:nowrap; }
-.sp-fit-btn.mode-fill .fit-pill { border-color:var(--prime-blue); color:var(--prime-blue); } .sp-fit-btn.mode-cover .fit-pill { border-color:#a78bfa; color:#a78bfa; }
-.shaka-controls-container button { color:#fff!important; } .shaka-video-container { background-color:#000!important; }
-.ad-box { display:flex; justify-content:center; align-items:center; margin:12px auto; overflow:hidden; text-align:center; }
-.ad-box-bottom { min-height:250px; margin:16px auto; }
-.ad-box iframe, .ad-box img { max-width:100%; }
-/* ===== INFO MODAL ===== */
-.info-modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.75); backdrop-filter:blur(4px); z-index:9995; display:none; align-items:center; justify-content:center; padding:16px; }
-.info-modal-bg.open { display:flex; }
-.info-modal { background:#1e2129; border:1px solid #2f3340; border-radius:20px; width:100%; max-width:420px; overflow:hidden; animation:modalIn .25s ease; }
-@keyframes modalIn { from{ transform:translateY(20px) scale(.96); opacity:0;} to{ transform:translateY(0) scale(1); opacity:1;} }
-.info-modal-head { padding:18px; background:#14161c; display:flex; align-items:center; gap:12px; border-bottom:1px solid #2f3340; }
-.info-modal-head img { width:52px; height:52px; object-fit:contain; background:#0a0c10; border-radius:12px; padding:6px; flex-shrink:0; }
-.info-modal-body { padding:18px; }
-.info-modal-body h3 { font-size:1.05rem; margin-bottom:8px; line-height:1.3; }
-.info-modal-body p { color:#9aa1b0; font-size:.85rem; line-height:1.5; }
-.info-row { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
-.info-chip { background:#14161c; border:1px solid #2f3340; padding:6px 12px; border-radius:20px; font-size:.78rem; display:flex; align-items:center; gap:5px; color:#e0e0e0; }
-.info-chip .material-icons { font-size:15px; color:#ffb74d; }
-.info-modal-foot { padding:14px 18px 18px; display:flex; gap:10px; }
-.info-close { flex:1; background:#2f3340; border:none; color:#fff; padding:11px; border-radius:30px; font-weight:600; cursor:pointer; font-family:inherit; }
-.info-tg { flex:1; background:#229ED9; color:#fff; text-decoration:none; text-align:center; padding:11px; border-radius:30px; font-weight:600; font-size:.9rem; display:flex; align-items:center; justify-content:center; gap:6px; }
-@media (max-width:768px) { .sky-header{padding:9px 12px; gap:10px;} .sky-logo{font-size:1.1rem;} .sky-logo .material-icons{font-size:22px;} .search-input{padding:6px 24px 6px 30px; font-size:.78rem;} .grid-layout{grid-template-columns:repeat(2,1fr); gap:12px;} .container{padding:16px 12px;} .sky-card{border-radius:14px;} .sky-card-media{height:110px; padding:10px;} .sky-card-content{padding:12px 10px; gap:8px;} .channel-title{font-size:.8rem;} .watch-btn{padding:7px; font-size:.75rem; gap:4px;} }
-footer { text-align:center; padding:28px; font-size:.8rem; border-top:1px solid var(--border-light); margin-top:40px; color:var(--text-secondary); }
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-user-select:none;user-select:none}
+:root{--bg-dark:#0a0c10;--surface-dark:#14161c;--card-bg:#1e2129;--border-light:#2f3340;--text-primary:#f0f2f5;--text-secondary:#9aa1b0;--prime-blue:#FF7A00;--live-red:#e53935;--upcoming-gold:#ffb74d}
+body{font-family:'Inter',sans-serif;background:var(--bg-dark);color:var(--text-primary);overflow-x:hidden;min-height:100vh}
+#overlay{position:fixed;inset:0;background:var(--bg-dark);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.loading-spinner{border:3px solid rgba(255,255,255,.1);border-top:3px solid var(--prime-blue);border-radius:50%;width:44px;height:44px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#overlay p{color:var(--text-secondary);font-size:13px}
+.sky-header{display:flex;align-items:center;justify-content:space-between;background:var(--surface-dark);padding:10px 16px;border-bottom:1px solid var(--border-light);position:sticky;top:0;z-index:100;gap:12px}
+.sky-logo{display:flex;align-items:center;gap:6px;font-weight:900;font-size:1.25rem;color:var(--text-primary);text-decoration:none;white-space:nowrap}
+.sky-logo .material-icons{color:var(--prime-blue);font-size:24px}
+.search-wrapper{flex:1;max-width:460px;position:relative;display:flex;align-items:center}
+.search-wrapper .material-icons{position:absolute;left:11px;color:var(--text-secondary);font-size:18px}
+.search-input{width:100%;background:#0f1117;border:1px solid var(--border-light);border-radius:30px;padding:7px 28px 7px 34px;color:var(--text-primary);font-size:.82rem;outline:none;user-select:auto;-webkit-user-select:auto}
+.search-clear{position:absolute;right:10px;background:transparent;border:none;color:var(--text-secondary);cursor:pointer;display:none}
+.container{max-width:1440px;margin:0 auto;padding:24px}
+.category-filter{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}
+.category-btn{background:var(--surface-dark);border:1px solid var(--border-light);padding:8px 18px;border-radius:40px;display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text-secondary);font-size:.85rem;white-space:nowrap}
+.category-btn.active{background:var(--prime-blue);border-color:var(--prime-blue);color:#fff}
+.grid-layout{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin-top:8px}
+.sky-card{background:var(--card-bg);border-radius:20px;overflow:hidden;border:1px solid var(--border-light);display:flex;flex-direction:column;cursor:pointer}
+.sky-card-media{height:140px;background:#14161c;display:flex;align-items:center;justify-content:center;position:relative;padding:16px}
+.sky-card-media img{max-width:100%;max-height:100%;object-fit:contain}
+.sky-category,.sky-language{position:absolute;bottom:10px;background:rgba(0,0,0,.7);padding:3px 10px;border-radius:30px;font-size:.72rem;color:#e0e0e0}
+.sky-category{left:10px}.sky-language{right:10px}
+.sky-status{position:absolute;top:10px;left:10px;padding:3px 10px;border-radius:30px;font-size:.7rem;font-weight:700;background:var(--live-red);color:#fff}
+.sky-status.upcoming{background:var(--upcoming-gold);color:#000}
+.sky-card-content{padding:16px;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--border-light)}
+.channel-title{font-weight:700;font-size:.95rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.channel-time{font-size:.75rem;text-align:center;color:var(--text-secondary)}
+.watch-btn{width:100%;background:var(--prime-blue);border:none;padding:10px;border-radius:40px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#fff;font-size:.9rem}
+.watch-btn.upcoming-btn{background:#2f3340;color:#ffb74d}
+#pc{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:9998}
+video{width:100%;height:100%;object-fit:contain;background:#000}
+video.mode-fill{object-fit:fill}video.mode-cover{object-fit:cover}
+#status{position:fixed;top:14px;right:12%;z-index:9999;display:flex;align-items:center;gap:7px;padding:6px 15px;background:rgba(10,12,16,.92);border:1px solid var(--border-light);font-size:11.5px;border-radius:24px;opacity:0;pointer-events:none}
+#status.show{opacity:1}
+.st-dot{width:7px;height:7px;border-radius:50%}
+#status.live .st-dot{background:#22d3a0}#status.warn .st-dot{background:var(--upcoming-gold)}#status.err .st-dot{background:var(--live-red)}#status.ok .st-dot{background:var(--prime-blue)}
+.sp-btn{background:transparent!important;border:none!important;cursor:pointer!important;padding:0 8px!important;color:#fff!important;display:flex;align-items:center;height:100%}
+.fit-pill{font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px;border:1.5px solid rgba(255,255,255,.28)}
+.ad-box{display:flex;justify-content:center;margin:16px auto;min-height:250px}
+.info-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9995;display:none;align-items:center;justify-content:center;padding:16px}
+.info-modal-bg.open{display:flex}
+.info-modal{background:#1e2129;border:1px solid #2f3340;border-radius:20px;width:100%;max-width:420px;overflow:hidden}
+.info-modal-head{padding:18px;background:#14161c;display:flex;gap:12px;align-items:center;border-bottom:1px solid #2f3340}
+.info-modal-head img{width:52px;height:52px;object-fit:contain;background:#0a0c10;border-radius:12px;padding:6px}
+.info-modal-body{padding:18px}.info-modal-body p{color:#9aa1b0;font-size:.85rem;line-height:1.5}
+.info-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.info-chip{background:#14161c;border:1px solid #2f3340;padding:6px 12px;border-radius:20px;font-size:.78rem;display:flex;gap:5px;align-items:center}
+.info-modal-foot{padding:14px 18px 18px;display:flex;gap:10px}
+.info-close{flex:1;background:#2f3340;border:none;color:#fff;padding:11px;border-radius:30px;font-weight:600;cursor:pointer}
+.info-tg{flex:1;background:#229ED9;color:#fff;text-decoration:none;text-align:center;padding:11px;border-radius:30px;font-weight:600;font-size:.9rem}
+@media(max-width:768px){.sky-header{padding:9px 12px}.grid-layout{grid-template-columns:repeat(2,1fr);gap:12px}.container{padding:16px 12px}.sky-card-media{height:110px}.sky-card-content{padding:12px 10px}.channel-title{font-size:.8rem}.watch-btn{padding:7px;font-size:.75rem}}
+footer{text-align:center;padding:28px;font-size:.8rem;border-top:1px solid var(--border-light);margin-top:40px;color:var(--text-secondary)}
 </style>
+<script>
+// ===== COPY PROTECTION - ON =====
+document.addEventListener('contextmenu',function(e){e.preventDefault();return false});
+document.addEventListener('copy',function(e){e.preventDefault()});
+document.addEventListener('cut',function(e){e.preventDefault()});
+document.addEventListener('selectstart',function(e){if(e.target.tagName!=='INPUT')e.preventDefault()});
+document.onkeydown=function(e){
+ if(e.keyCode==123) return false;
+ if(e.ctrlKey && e.shiftKey && (e.keyCode==73||e.keyCode==74||e.keyCode==67)) return false;
+ if(e.ctrlKey && (e.keyCode==85||e.keyCode==83||e.keyCode==65)) return false;
+};
+setInterval(function(){console.clear()},1000);
+</script>
 </head>
 <body>
-
 <div id="overlay"><div class="loading-spinner"></div><p id="loadMsg">Loading Match Nova...</p></div>
 <div id="status"></div>
-
-<!-- ===== INFO MODAL ===== -->
-<div id="infoModal" class="info-modal-bg">
-  <div class="info-modal">
-    <div class="info-modal-head">
-      <img id="infoImg" src="" alt="">
-      <div><div id="infoStatus" style="font-size:.7rem;font-weight:700;color:#ffb74d;text-transform:uppercase;letter-spacing:.5px;">UPCOMING</div><div id="infoTitle" style="font-weight:800;font-size:1rem;margin-top:3px;line-height:1.3;">Match Title</div></div>
-    </div>
-    <div class="info-modal-body">
-      <p id="infoDesc">Match details...</p>
-      <div class="info-row">
-        <span class="info-chip"><span class="material-icons">schedule</span><span id="infoTime">--</span></span>
-        <span class="info-chip"><span class="material-icons">sports_cricket</span><span>Cricket</span></span>
-        <span class="info-chip"><span class="material-icons">live_tv</span><span>Match Nova</span></span>
-      </div>
-      <p style="margin-top:14px;background:rgba(255,183,77,.1);border:1px solid rgba(255,183,77,.3);padding:10px 12px;border-radius:12px;color:#ffb74d;font-weight:600;">⏳ Match starts soon. Stay tuned, link will be live on time.</p>
-    </div>
-    <div class="info-modal-foot">
-      <button class="info-close" onclick="closeInfo()">Close</button>
-      <a class="info-tg" href="https://t.me/rslivetv" target="_blank">Join Telegram</a>
-    </div>
-  </div>
-</div>
-
+<div id="infoModal" class="info-modal-bg"><div class="info-modal"><div class="info-modal-head"><img id="infoImg" src=""><div><div id="infoStatus" style="font-size:.7rem;font-weight:700;color:#ffb74d">UPCOMING</div><div id="infoTitle" style="font-weight:800;margin-top:3px">Match Title</div></div></div><div class="info-modal-body"><p id="infoDesc">Match details...</p><div class="info-row"><span class="info-chip"><span class="material-icons" style="font-size:15px;color:#ffb74d">schedule</span><span id="infoTime">--</span></span><span class="info-chip">Cricket</span><span class="info-chip">Match Nova</span></div><p style="margin-top:14px;background:rgba(255,183,77,.1);border:1px solid rgba(255,183,77,.3);padding:10px;border-radius:12px;color:#ffb74d;font-weight:600">⏳ Match starts soon. Stay tuned.</p></div><div class="info-modal-foot"><button class="info-close" onclick="closeInfo()">Close</button><a class="info-tg" href="https://t.me/rslivetv" target="_blank">Join Telegram</a></div></div></div>
 <div id="channel-list">
-  <header class="sky-header">
-    <a href="#" class="sky-logo" onclick="location.href=location.pathname;return false;"><span class="material-icons">live_tv</span><span class="logo-text">Match <span style="color:#FF7A00">Nova</span></span></a>
-    <div class="search-wrapper"><span class="material-icons">search</span><input type="text" id="channelSearch" class="search-input" placeholder="Search matches..." autocomplete="off" spellcheck="false"><button id="searchClear" class="search-clear"><span class="material-icons">close</span></button></div>
-  </header>
-
-  <main class="container">
-    <div class="category-filter-wrapper"><div class="category-filter" id="category-bar"></div></div>
-    <div id="ch-grid" class="grid-layout"></div>
-
-    <!-- ===== BOTTOM BANNER 300x250 ===== -->
-    <div class="ad-box ad-box-bottom">
-      <script>
-        atOptions = { 'key' : 'd6014953fbfeb02ea1203574721f5745', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };
-      </script>
-      <script data-cfasync="false" src="https://czernik.org/22/d6014953fbfeb02ea1203574721f5745"></script>
-    </div>
-  </main>
-
-  <footer><span class="material-icons" style="font-size:1rem;vertical-align:middle;">info</span><span>Match Nova • RS Live Team</span><br><span style="opacity:.6;">© Match Nova · Watch via Chrome Browser</span><br><a href="https://t.me/rslivetv" target="_blank" style="color:#229ED9;text-decoration:none;font-weight:600;">Join Telegram @rslivetv</a></footer>
+<header class="sky-header"><a href="#" class="sky-logo" onclick="location.href=location.pathname;return false;"><span class="material-icons">live_tv</span><span>Match <span style="color:#FF7A00">Nova</span></span></a><div class="search-wrapper"><span class="material-icons">search</span><input type="text" id="channelSearch" class="search-input" placeholder="Search matches..." autocomplete="off"><button id="searchClear" class="search-clear"><span class="material-icons">close</span></button></div></header>
+<main class="container"><div class="category-filter" id="category-bar"></div><div id="ch-grid" class="grid-layout"></div><div class="ad-box"><script>atOptions={'key':'d6014953fbfeb02ea1203574721f5745','format':'iframe','height':250,'width':300,'params':{}};</script><script data-cfasync="false" src="https://czernik.org/22/d6014953fbfeb02ea1203574721f5745"></script></div></main>
+<footer><span>Match Nova • RS Live Team</span><br><span style="opacity:.6">© Match Nova · Watch via Chrome Browser</span><br><a href="https://t.me/rslivetv" target="_blank" style="color:#229ED9;text-decoration:none;font-weight:600">Join Telegram @rslivetv</a></footer>
 </div>
-
-<div id="pc"><video id="v" playsinline webkit-playsinline preload="none" x5-video-player-type="h5" x5-video-player-fullscreen="true"></video></div>
-
+<div id="pc"><video id="v" playsinline webkit-playsinline preload="none"></video></div>
 <script src="https://cdn.jsdelivr.net/npm/shaka-player@5.2.4/dist/shaka-player.ui.min.js"></script>
 <script>
 (function(){
 "use strict";
-var API_URL = "https://raw.githubusercontent.com/srhady/willow-event/refs/heads/main/live_sports.json";
-var $overlay = document.getElementById("overlay");
-var $loadMsg = document.getElementById("loadMsg");
-var $status  = document.getElementById("status");
-var $list    = document.getElementById("channel-list");
-var $grid    = document.getElementById("ch-grid");
-var $catBar  = document.getElementById("category-bar");
-var $search  = document.getElementById("channelSearch");
-var $clear   = document.getElementById("searchClear");
-var $pc      = document.getElementById("pc");
-var $vid     = document.getElementById("v");
-var _stTmr   = null;
-var allMatches = [];
-var selectedCategory = "All";
-var searchQuery = "";
-function getTier(){
-  var mem = navigator.deviceMemory || 4;
-  var cores = navigator.hardwareConcurrency || 4;
-  var mob = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  var net = conn ? (conn.effectiveType || "4g") : "4g";
-  if(!mob) return "high";
-  if(mem <= 1.5 || cores <= 2 || net === "slow-2g" || net === "2g") return "low";
-  if(mem <= 3 || cores <= 4) return "mid";
-  return "high";
-}
-var TIER = getTier();
-var PROF = { low:{buf:4,reBuf:1.5,behind:10,maxH:480,bwEst:400000}, mid:{buf:7,reBuf:1.5,behind:20,maxH:720,bwEst:1000000}, high:{buf:10,reBuf:1.5,behind:25,maxH:1080,bwEst:2000000} }[TIER];
-var FITS = ["contain","fill","cover"];
-var FIT_LABELS = {contain:"Fit", fill:"Fill", cover:"Zoom"};
-function toast(msg, type, dur){
-  $status.innerHTML = '<span class="st-dot"></span><span>' + msg + '</span>';
-  $status.className = "show " + (type || "ok");
-  if(_stTmr){ clearTimeout(_stTmr); _stTmr = null; }
-  if(dur !== 0){ _stTmr = setTimeout(function(){ $status.className = $status.className.replace("show","").trim(); _stTmr = null; }, dur || 4000); }
-}
-function setMsg(m){ if($loadMsg) $loadMsg.textContent = m; }
-function hideOverlay(){ if($overlay) $overlay.style.display = "none"; }
-function getMatchId(){ return new URLSearchParams(location.search).get("id") || ""; }
-async function loadData(){ var r = await fetch(API_URL, {cache:"no-store"}); if(!r.ok) throw new Error("HTTP " + r.status); return await r.json(); }
-function renderCategories(){
-  var set = new Set(["All", "LIVE", "UPCOMING"]);
-  $catBar.innerHTML = "";
-  set.forEach(function(grp){
-    var b = document.createElement("button");
-    b.className = "category-btn" + (grp === selectedCategory ? " active" : "");
-    b.innerHTML = '<span class="material-icons">' + (grp === "All" ? "sports_cricket" : (grp === "LIVE" ? "fiber_manual_record" : "schedule")) + '</span>' + grp;
-    b.onclick = function(){ selectedCategory = grp; document.querySelectorAll(".category-btn").forEach(function(el){ el.classList.remove("active"); }); b.classList.add("active"); filterMatches(); };
-    $catBar.appendChild(b);
-  });
-}
-function openInfo(match){
-  document.getElementById("infoImg").src = match.cover_image || "";
-  document.getElementById("infoTitle").textContent = match.title || "Match";
-  document.getElementById("infoStatus").textContent = match.status || "UPCOMING";
-  document.getElementById("infoDesc").textContent = match.synopsis || "Stay tuned for live coverage on Match Nova.";
-  document.getElementById("infoTime").textContent = match.time || "Time to be announced";
-  document.getElementById("infoModal").classList.add("open");
-}
-function closeInfo(){ document.getElementById("infoModal").classList.remove("open"); }
-window.closeInfo = closeInfo;
-document.getElementById("infoModal").addEventListener("click", function(e){ if(e.target.id==="infoModal") closeInfo(); });
-function filterMatches(){
-  var filtered = allMatches.filter(function(m){
-    var matchesCategory = (selectedCategory === "All") || (m.status.toUpperCase() === selectedCategory.toUpperCase());
-    var matchesSearch = !searchQuery || (m.title.toLowerCase().indexOf(searchQuery) !== -1);
-    return matchesCategory && matchesSearch;
-  });
-  $grid.innerHTML = "";
-  if(!filtered.length){ $grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-secondary);"><span class="material-icons" style="font-size:48px;opacity:.5;">search_off</span><br>No matches found</div>'; return; }
-  var f = document.createDocumentFragment();
-  filtered.forEach(function(match){
-    var a = document.createElement("div");
-    a.className = "sky-card";
-    var isLive = (match.status || "").toUpperCase() === "LIVE";
-    var fb = "https://ui-avatars.com/api/?name=" + encodeURIComponent(match.title) + "&background=FF7A00&color=fff&rounded=true";
-    a.innerHTML = '<div class="sky-card-media"><span class="sky-status ' + (isLive ? '' : 'upcoming') + '">' + (match.status || 'LIVE') + '</span><img src="' + (match.cover_image || fb) + '" onerror="this.src=\'' + fb + '\'" alt=""><div class="sky-category"><span class="material-icons" style="font-size:13px;">sports_cricket</span><span>Cricket</span></div><div class="sky-language"><span class="material-icons" style="font-size:13px;">schedule</span><span>' + (match.time || '') + '</span></div></div><div class="sky-card-content"><div class="channel-title" title="' + match.title + '">' + match.title + '</div><div class="channel-time">' + (match.synopsis || '') + '</div><div class="watch-button-wrapper"><button class="watch-btn ' + (isLive ? '' : 'upcoming-btn') + '" type="button"><span class="material-icons" style="font-size:18px;">' + (isLive ? 'play_arrow' : 'info') + '</span> ' + (isLive ? 'Watch Live' : 'View Info') + '</button></div></div>';
-    a.onclick = function(){
-      if(isLive){ location.href = "?id=" + encodeURIComponent(match.match_id); }
-      else { openInfo(match); }
-    };
-    f.appendChild(a);
-  });
-  $grid.appendChild(f);
-}
-function setupSearch(){
-  if(!$search || !$clear) return;
-  $search.addEventListener("input", function(e){ searchQuery = (e.target.value || "").trim().toLowerCase(); $clear.style.display = searchQuery ? "flex" : "none"; filterMatches(); });
-  $clear.addEventListener("click", function(){ $search.value = ""; searchQuery = ""; $clear.style.display = "none"; $search.focus(); filterMatches(); });
-}
-function renderList(data){ allMatches = data.Matches || []; hideOverlay(); renderCategories(); setupSearch(); filterMatches(); $list.style.display = "block"; }
-function errMsg(msg){ setMsg(msg); $overlay.style.display = "flex"; toast(msg, "err", 0); }
-function ratioLabel(w,h){ if(!w||!h) return "—"; function gcd(a,b){ return b ? gcd(b,a%b) : a; } var g=gcd(w,h)||1,rw=w/g,rh=h/g; var named={"16:9":16/9,"4:3":4/3,"21:9":21/9,"1:1":1}; var real=w/h,best=null,bestD=0.02; Object.keys(named).forEach(function(k){ var d=Math.abs(named[k]-real); if(d<bestD){bestD=d;best=k;} }); if(best) return best; if(rw<=40&&rh<=40) return rw+":"+rh; return real.toFixed(2)+":1"; }
-function injectControls(container, vid){
-  var panel = container.querySelector(".shaka-controls-button-panel"); if(!panel) return false;
-  var anchor = panel.querySelector(".shaka-fullscreen-button"); var fitIdx=0;
-  var fitBtn = document.createElement("button"); fitBtn.className="sp-btn sp-fit-btn"; fitBtn.innerHTML='<span class="fit-pill">—</span>';
-  if(anchor) panel.insertBefore(fitBtn, anchor); else panel.appendChild(fitBtn);
-  var currentRatio="—";
-  function applyFit(i){ fitIdx=i; var m=FITS[i]; vid.classList.remove("mode-fill","mode-cover"); if(m==="fill") vid.classList.add("mode-fill"); if(m==="cover") vid.classList.add("mode-cover"); fitBtn.className="sp-btn sp-fit-btn"+(m!=="contain"?" mode-"+m:""); var pill=fitBtn.querySelector(".fit-pill"); if(pill) pill.textContent=(m==="contain")?currentRatio:FIT_LABELS[m]; }
-  fitBtn.addEventListener("click", function(e){ e.stopPropagation(); applyFit((fitIdx+1)%FITS.length); });
-  function updateRatio(){ var pill=fitBtn.querySelector(".fit-pill"); if(!pill) return; if(vid.videoWidth>0){ currentRatio=ratioLabel(vid.videoWidth,vid.videoHeight); if(FITS[fitIdx]==="contain") pill.textContent=currentRatio; } }
-  vid.addEventListener("loadedmetadata", updateRatio); vid.addEventListener("resize", updateRatio); return true;
-}
-async function startPlayer(match){
-  var streamUrl="";
-  if(match.stream_url_alpha){ streamUrl = match.stream_url_alpha["Akamai Server"] || Object.values(match.stream_url_alpha)[0]; }
-  if(!streamUrl && match.stream_url_bravo){ streamUrl = match.stream_url_bravo["Akamai Server"] || Object.values(match.stream_url_bravo)[0]; }
-  if(!streamUrl){ errMsg("No stream available for this match yet."); return; }
-  $pc.style.display="flex"; shaka.polyfill.installAll(); if(!shaka.Player.isBrowserSupported()){ errMsg("Browser Not Supported."); return; }
-  var player = new shaka.Player(); await player.attach($vid);
-  new shaka.ui.Overlay(player, $pc, $vid).configure({ controlPanelElements:["play_pause","mute","volume","time_and_duration","spacer","quality","picture_in_picture","fullscreen"], seekBarColors:{base:"#828282",buffered:"#ffc336",played:"#FF7A00"} });
-  var _injectCount=0; (function tryInject(){ if(injectControls($pc,$vid)) return; if(++_injectCount<5) setTimeout(tryInject,150); })();
-  var drmKeyInfo = match.drm_key || ""; var keyId="", key="";
-  if(drmKeyInfo.indexOf(":")!==-1){ var parts=drmKeyInfo.split(":"); keyId=(parts[0]||"").trim().toLowerCase(); key=(parts[1]||"").trim().toLowerCase(); }
-  function buildCfg(){ var drmMap={}; if(keyId&&key&&keyId.length===32&&key.length===32){ drmMap[keyId]=key; } return { drm:{clearKeys:drmMap}, manifest:{defaultPresentationDelay:4,ignoreDrmInfo:false,retryParameters:{maxAttempts:5,baseDelay:500,backoffFactor:2,timeout:30000}}, streaming:{lowLatencyMode:false,bufferingGoal:PROF.buf,rebufferingGoal:PROF.reBuf,bufferBehind:PROF.behind,safeSeekOffset:4,stallEnabled:true,stallThreshold:1,retryParameters:{maxAttempts:5,baseDelay:500,backoffFactor:2,timeout:30000}}, abr:{enabled:true,defaultBandwidthEstimate:PROF.bwEst,switchInterval:4,restrictions:{maxHeight:PROF.maxH}} }; }
-  player.configure(buildCfg());
-  function unmuteOnce(){ $vid.muted=false; }
-  $pc.addEventListener("pointerdown", unmuteOnce, {capture:true,once:true}); $pc.addEventListener("click", unmuteOnce, {capture:true,once:true});
-  player.addEventListener("error", function(ev){ var err=ev.detail; if(err&&err.category===6){ toast("DRM Decryption Failed: Key Mismatch or Expired","err",8000); } else { toast("Playback Error ("+(err?err.code:0)+")","err",4000); } });
-  try{
-    setMsg("Loading "+match.title+"…"); toast("Decrypting & Connecting…","warn",0);
-    await player.load(streamUrl, null, "application/dash+xml"); hideOverlay();
-    $vid.muted=false; $vid.play().catch(function(){ $vid.muted=true; $vid.play(); toast("Muted Autoplay: Tap Screen To Unmute","warn",5000); });
-    toast("Live","live",3000);
-  }catch(e){ hideOverlay(); toast("Failed to load match stream.","err",6000); }
-}
-async function main(){
-  var id=getMatchId(), data;
-  try{ setMsg("Fetching Match Nova"); data=await loadData(); }catch(e){ errMsg("Connection Error. Please Check Your Internet."); return; }
-  if(!id){ renderList(data); return; }
-  var matches=data.Matches||[]; var match=matches.find(function(m){ return m.match_id===id; });
-  if(!match){ errMsg("Match Not Found."); return; }
-  // Upcoming match direct link holeo info dekhabe, player e atkabena
-  var isLive = (match.status || "").toUpperCase() === "LIVE";
-  if(!isLive){
-    renderList(data);
-    setTimeout(function(){ openInfo(match); }, 300);
-    return;
-  }
-  document.title=match.title+" · Match Nova"; await startPlayer(match);
-}
-document.addEventListener("DOMContentLoaded", main);
+var API_URL="https://raw.githubusercontent.com/srhady/willow-event/refs/heads/main/live_sports.json";
+var $overlay=document.getElementById("overlay"),$loadMsg=document.getElementById("loadMsg"),$status=document.getElementById("status"),$list=document.getElementById("channel-list"),$grid=document.getElementById("ch-grid"),$catBar=document.getElementById("category-bar"),$search=document.getElementById("channelSearch"),$clear=document.getElementById("searchClear"),$pc=document.getElementById("pc"),$vid=document.getElementById("v"),_stTmr=null,allMatches=[],selectedCategory="All",searchQuery="";
+function getTier(){var mem=navigator.deviceMemory||4,cores=navigator.hardwareConcurrency||4,mob=/Android|iPhone|iPad/i.test(navigator.userAgent),conn=navigator.connection||{},net=conn.effectiveType||"4g";if(!mob)return"high";if(mem<=1.5||cores<=2||net==="2g")return"low";if(mem<=3)return"mid";return"high"}
+var TIER=getTier();var PROF={low:{buf:4,reBuf:1.5,behind:10,maxH:480,bwEst:400000},mid:{buf:7,reBuf:1.5,behind:20,maxH:720,bwEst:1000000},high:{buf:10,reBuf:1.5,behind:25,maxH:1080,bwEst:2000000}}[TIER];
+var FITS=["contain","fill","cover"],FIT_LABELS={contain:"Fit",fill:"Fill",cover:"Zoom"};
+function toast(msg,type,dur){$status.innerHTML='<span class="st-dot"></span><span>'+msg+'</span>';$status.className="show "+(type||"ok");if(_stTmr)clearTimeout(_stTmr);if(dur!==0)_stTmr=setTimeout(function(){$status.className=$status.className.replace("show","")},dur||4000)}
+function setMsg(m){if($loadMsg)$loadMsg.textContent=m}function hideOverlay(){if($overlay)$overlay.style.display="none"}function getMatchId(){return new URLSearchParams(location.search).get("id")||""}
+async function loadData(){var r=await fetch(API_URL,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}
+function renderCategories(){var set=new Set(["All","LIVE","UPCOMING"]);$catBar.innerHTML="";set.forEach(function(grp){var b=document.createElement("button");b.className="category-btn"+(grp===selectedCategory?" active":"");b.innerHTML='<span class="material-icons">'+(grp==="All"?"sports_cricket":(grp==="LIVE"?"fiber_manual_record":"schedule"))+'</span>'+grp;b.onclick=function(){selectedCategory=grp;document.querySelectorAll(".category-btn").forEach(function(el){el.classList.remove("active")});b.classList.add("active");filterMatches()};$catBar.appendChild(b)})}
+function openInfo(match){document.getElementById("infoImg").src=match.cover_image||"";document.getElementById("infoTitle").textContent=match.title||"Match";document.getElementById("infoStatus").textContent=match.status||"UPCOMING";document.getElementById("infoDesc").textContent=match.synopsis||"Stay tuned for live coverage on Match Nova.";document.getElementById("infoTime").textContent=match.time||"Time to be announced";document.getElementById("infoModal").classList.add("open")}
+function closeInfo(){document.getElementById("infoModal").classList.remove("open")}window.closeInfo=closeInfo;
+document.getElementById("infoModal").addEventListener("click",function(e){if(e.target.id==="infoModal")closeInfo()});
+function filterMatches(){var filtered=allMatches.filter(function(m){var mc=(selectedCategory==="All")||(m.status.toUpperCase()===selectedCategory.toUpperCase());var ms=!searchQuery||(m.title.toLowerCase().indexOf(searchQuery)!==-1);return mc&&ms});$grid.innerHTML="";if(!filtered.length){$grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-secondary)">No matches found</div>';return}var f=document.createDocumentFragment();filtered.forEach(function(match){var a=document.createElement("div");a.className="sky-card";var isLive=(match.status||"").toUpperCase()==="LIVE";var fb="https://ui-avatars.com/api/?name="+encodeURIComponent(match.title)+"&background=FF7A00&color=fff";a.innerHTML='<div class="sky-card-media"><span class="sky-status '+(isLive?'':'upcoming')+'">'+(match.status||'LIVE')+'</span><img src="'+(match.cover_image||fb)+'" onerror="this.src=\''+fb+'\'"><div class="sky-category">Cricket</div><div class="sky-language">'+(match.time||'')+'</div></div><div class="sky-card-content"><div class="channel-title">'+match.title+'</div><div class="channel-time">'+(match.synopsis||'')+'</div><button class="watch-btn '+(isLive?'':'upcoming-btn')+'">'+(isLive?'Watch Live':'View Info')+'</button></div>';a.onclick=function(){if(isLive){location.href="?id="+encodeURIComponent(match.match_id)}else{openInfo(match)}};f.appendChild(a)});$grid.appendChild(f)}
+function setupSearch(){if(!$search)return;$search.addEventListener("input",function(e){searchQuery=(e.target.value||"").trim().toLowerCase();$clear.style.display=searchQuery?"flex":"none";filterMatches()});$clear.addEventListener("click",function(){$search.value="";searchQuery="";$clear.style.display="none";filterMatches()})}
+function renderList(data){allMatches=data.Matches||[];hideOverlay();renderCategories();setupSearch();filterMatches();$list.style.display="block"}
+function errMsg(msg){setMsg(msg);$overlay.style.display="flex";toast(msg,"err",0)}
+function ratioLabel(w,h){if(!w||!h)return"—";function gcd(a,b){return b?gcd(b,a%b):a}var g=gcd(w,h)||1,rw=w/g,rh=h/g;var named={"16:9":16/9,"4:3":4/3,"21:9":21/9};var real=w/h,best=null,bestD=.02;Object.keys(named).forEach(function(k){var d=Math.abs(named[k]-real);if(d<bestD){bestD=d;best=k}});if(best)return best;return rw+":"+rh}
+function injectControls(container,vid){var panel=container.querySelector(".shaka-controls-button-panel");if(!panel)return false;var anchor=panel.querySelector(".shaka-fullscreen-button");var fitIdx=0;var fitBtn=document.createElement("button");fitBtn.className="sp-btn";fitBtn.innerHTML='<span class="fit-pill">—</span>';if(anchor)panel.insertBefore(fitBtn,anchor);else panel.appendChild(fitBtn);var cur="—";function applyFit(i){fitIdx=i;var m=FITS[i];vid.classList.remove("mode-fill","mode-cover");if(m==="fill")vid.classList.add("mode-fill");if(m==="cover")vid.classList.add("mode-cover");var pill=fitBtn.querySelector(".fit-pill");if(pill)pill.textContent=(m==="contain")?cur:FIT_LABELS[m]}fitBtn.addEventListener("click",function(e){e.stopPropagation();applyFit((fitIdx+1)%FITS.length)});function upd(){var pill=fitBtn.querySelector(".fit-pill");if(!pill)return;if(vid.videoWidth>0){cur=ratioLabel(vid.videoWidth,vid.videoHeight);if(FITS[fitIdx]==="contain")pill.textContent=cur}}vid.addEventListener("loadedmetadata",upd);vid.addEventListener("resize",upd);return true}
+async function startPlayer(match){var streamUrl="";if(match.stream_url_alpha){streamUrl=match.stream_url_alpha["Akamai Server"]||Object.values(match.stream_url_alpha)[0]}if(!streamUrl&&match.stream_url_bravo){streamUrl=match.stream_url_bravo["Akamai Server"]||Object.values(match.stream_url_bravo)[0]}if(!streamUrl){errMsg("No stream available yet.");return}$pc.style.display="flex";shaka.polyfill.installAll();if(!shaka.Player.isBrowserSupported()){errMsg("Browser Not Supported.");return}var player=new shaka.Player();await player.attach($vid);new shaka.ui.Overlay(player,$pc,$vid).configure({controlPanelElements:["play_pause","mute","volume","time_and_duration","spacer","quality","picture_in_picture","fullscreen"],seekBarColors:{base:"#828282",buffered:"#ffc336",played:"#FF7A00"}});var c=0;(function tryInj(){if(injectControls($pc,$vid))return;if(++c<5)setTimeout(tryInj,150)})();var drm=match.drm_key||"",keyId="",key="";if(drm.indexOf(":")!==-1){var p=drm.split(":");keyId=(p[0]||"").trim().toLowerCase();key=(p[1]||"").trim().toLowerCase()}function cfg(){var m={};if(keyId&&key&&keyId.length===32&&key.length===32)m[keyId]=key;return{drm:{clearKeys:m},manifest:{defaultPresentationDelay:4,retryParameters:{maxAttempts:5,baseDelay:500,backoffFactor:2,timeout:30000}},streaming:{bufferingGoal:PROF.buf,rebufferingGoal:PROF.reBuf,bufferBehind:PROF.behind,retryParameters:{maxAttempts:5,baseDelay:500,backoffFactor:2,timeout:30000}},abr:{enabled:true,defaultBandwidthEstimate:PROF.bwEst,restrictions:{maxHeight:PROF.maxH}}}}player.configure(cfg());function unmute(){$vid.muted=false}$pc.addEventListener("pointerdown",unmute,{capture:true,once:true});player.addEventListener("error",function(ev){var err=ev.detail;toast("Playback Error ("+(err?err.code:0)+")","err",4000)});try{setMsg("Loading "+match.title+"…");toast("Decrypting & Connecting…","warn",0);await player.load(streamUrl,null,"application/dash+xml");hideOverlay();$vid.muted=false;$vid.play().catch(function(){$vid.muted=true;$vid.play();toast("Tap To Unmute","warn",5000)});toast("Live","live",3000)}catch(e){hideOverlay();toast("Failed to load stream.","err",6000)}}
+async function main(){var id=getMatchId(),data;try{setMsg("Fetching Match Nova");data=await loadData()}catch(e){errMsg("Connection Error. Check Internet.");return}if(!id){renderList(data);return}var matches=data.Matches||[];var match=matches.find(function(m){return m.match_id===id});if(!match){errMsg("Match Not Found.");return}var isLive=(match.status||"").toUpperCase()==="LIVE";if(!isLive){renderList(data);setTimeout(function(){openInfo(match)},300);return}document.title=match.title+" · Match Nova";await startPlayer(match)}
+document.addEventListener("DOMContentLoaded",main);
 })();
 </script>
 </body>
