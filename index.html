@@ -13,7 +13,14 @@ document.onkeydown=function(e){if(e.keyCode==123)return false;if(e.ctrlKey&&(e.k
 <body>
 <div style="text-align:center"><div class="ld"></div><div style="margin-top:12px;font-size:13px;color:#9aa1b0">Loading Match Nova...</div></div>
 <script>
-fetch('data.txt').then(r=>r.text()).then(html=>{document.open();document.write(html);document.close();});
+fetch('data.txt').then(r=>r.text()).then(b64=>{
+  var html = "";
+  try{
+    // Base64 ডিকোড করো
+    html = decodeURIComponent(escape(atob(b64.trim())));
+  }catch(e){ html = b64; }
+  document.open(); document.write(html); document.close();
+}).catch(()=>{ document.body.innerHTML='Connection Error'; });
 </script>
 </body>
 </html>
