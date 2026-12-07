@@ -57,6 +57,7 @@ body { font-family:'Inter',sans-serif; background:var(--bg-dark); color:var(--te
 .channel-title { font-weight:700; font-size:.95rem; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .channel-time { font-size:.75rem; text-align:center; color:var(--text-secondary); }
 .watch-btn { width:100%; background:var(--prime-blue); border:none; padding:10px; border-radius:40px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; color:#fff; font-size:.9rem; }
+.watch-btn.upcoming-btn { background:#2f3340; color:#ffb74d; }
 #pc { position:fixed; inset:0; background:#000; display:none; align-items:center; justify-content:center; z-index:9998; }
 video { width:100%; height:100%; object-fit:contain; background:#000; }
 video.mode-fill { object-fit:fill; } video.mode-cover { object-fit:cover; }
@@ -71,9 +72,24 @@ video.mode-fill { object-fit:fill; } video.mode-cover { object-fit:cover; }
 .sp-fit-btn.mode-fill .fit-pill { border-color:var(--prime-blue); color:var(--prime-blue); } .sp-fit-btn.mode-cover .fit-pill { border-color:#a78bfa; color:#a78bfa; }
 .shaka-controls-container button { color:#fff!important; } .shaka-video-container { background-color:#000!important; }
 .ad-box { display:flex; justify-content:center; align-items:center; margin:12px auto; overflow:hidden; text-align:center; }
-.ad-box-top { min-height:50px; margin:10px auto 4px auto; }
 .ad-box-bottom { min-height:250px; margin:16px auto; }
 .ad-box iframe, .ad-box img { max-width:100%; }
+/* ===== INFO MODAL ===== */
+.info-modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.75); backdrop-filter:blur(4px); z-index:9995; display:none; align-items:center; justify-content:center; padding:16px; }
+.info-modal-bg.open { display:flex; }
+.info-modal { background:#1e2129; border:1px solid #2f3340; border-radius:20px; width:100%; max-width:420px; overflow:hidden; animation:modalIn .25s ease; }
+@keyframes modalIn { from{ transform:translateY(20px) scale(.96); opacity:0;} to{ transform:translateY(0) scale(1); opacity:1;} }
+.info-modal-head { padding:18px; background:#14161c; display:flex; align-items:center; gap:12px; border-bottom:1px solid #2f3340; }
+.info-modal-head img { width:52px; height:52px; object-fit:contain; background:#0a0c10; border-radius:12px; padding:6px; flex-shrink:0; }
+.info-modal-body { padding:18px; }
+.info-modal-body h3 { font-size:1.05rem; margin-bottom:8px; line-height:1.3; }
+.info-modal-body p { color:#9aa1b0; font-size:.85rem; line-height:1.5; }
+.info-row { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+.info-chip { background:#14161c; border:1px solid #2f3340; padding:6px 12px; border-radius:20px; font-size:.78rem; display:flex; align-items:center; gap:5px; color:#e0e0e0; }
+.info-chip .material-icons { font-size:15px; color:#ffb74d; }
+.info-modal-foot { padding:14px 18px 18px; display:flex; gap:10px; }
+.info-close { flex:1; background:#2f3340; border:none; color:#fff; padding:11px; border-radius:30px; font-weight:600; cursor:pointer; font-family:inherit; }
+.info-tg { flex:1; background:#229ED9; color:#fff; text-decoration:none; text-align:center; padding:11px; border-radius:30px; font-weight:600; font-size:.9rem; display:flex; align-items:center; justify-content:center; gap:6px; }
 @media (max-width:768px) { .sky-header{padding:9px 12px; gap:10px;} .sky-logo{font-size:1.1rem;} .sky-logo .material-icons{font-size:22px;} .search-input{padding:6px 24px 6px 30px; font-size:.78rem;} .grid-layout{grid-template-columns:repeat(2,1fr); gap:12px;} .container{padding:16px 12px;} .sky-card{border-radius:14px;} .sky-card-media{height:110px; padding:10px;} .sky-card-content{padding:12px 10px; gap:8px;} .channel-title{font-size:.8rem;} .watch-btn{padding:7px; font-size:.75rem; gap:4px;} }
 footer { text-align:center; padding:28px; font-size:.8rem; border-top:1px solid var(--border-light); margin-top:40px; color:var(--text-secondary); }
 </style>
@@ -83,19 +99,34 @@ footer { text-align:center; padding:28px; font-size:.8rem; border-top:1px solid 
 <div id="overlay"><div class="loading-spinner"></div><p id="loadMsg">Loading Match Nova...</p></div>
 <div id="status"></div>
 
+<!-- ===== INFO MODAL ===== -->
+<div id="infoModal" class="info-modal-bg">
+  <div class="info-modal">
+    <div class="info-modal-head">
+      <img id="infoImg" src="" alt="">
+      <div><div id="infoStatus" style="font-size:.7rem;font-weight:700;color:#ffb74d;text-transform:uppercase;letter-spacing:.5px;">UPCOMING</div><div id="infoTitle" style="font-weight:800;font-size:1rem;margin-top:3px;line-height:1.3;">Match Title</div></div>
+    </div>
+    <div class="info-modal-body">
+      <p id="infoDesc">Match details...</p>
+      <div class="info-row">
+        <span class="info-chip"><span class="material-icons">schedule</span><span id="infoTime">--</span></span>
+        <span class="info-chip"><span class="material-icons">sports_cricket</span><span>Cricket</span></span>
+        <span class="info-chip"><span class="material-icons">live_tv</span><span>Match Nova</span></span>
+      </div>
+      <p style="margin-top:14px;background:rgba(255,183,77,.1);border:1px solid rgba(255,183,77,.3);padding:10px 12px;border-radius:12px;color:#ffb74d;font-weight:600;">⏳ Match starts soon. Stay tuned, link will be live on time.</p>
+    </div>
+    <div class="info-modal-foot">
+      <button class="info-close" onclick="closeInfo()">Close</button>
+      <a class="info-tg" href="https://t.me/rslivetv" target="_blank">Join Telegram</a>
+    </div>
+  </div>
+</div>
+
 <div id="channel-list">
   <header class="sky-header">
     <a href="#" class="sky-logo" onclick="location.href=location.pathname;return false;"><span class="material-icons">live_tv</span><span class="logo-text">Match <span style="color:#FF7A00">Nova</span></span></a>
     <div class="search-wrapper"><span class="material-icons">search</span><input type="text" id="channelSearch" class="search-input" placeholder="Search matches..." autocomplete="off" spellcheck="false"><button id="searchClear" class="search-clear"><span class="material-icons">close</span></button></div>
   </header>
-
-  <!-- ===== HEADER ER NICHE - 320x50 BANNER ===== -->
-  <div class="ad-box ad-box-top">
-    <script>
-      atOptions = { 'key' : '774c0e371455f6476668178b5faae5ab', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
-    </script>
-    <script data-cfasync="false" src="https://czernik.org/22/774c0e371455f6476668178b5faae5ab"></script>
-  </div>
 
   <main class="container">
     <div class="category-filter-wrapper"><div class="category-filter" id="category-bar"></div></div>
@@ -170,6 +201,17 @@ function renderCategories(){
     $catBar.appendChild(b);
   });
 }
+function openInfo(match){
+  document.getElementById("infoImg").src = match.cover_image || "";
+  document.getElementById("infoTitle").textContent = match.title || "Match";
+  document.getElementById("infoStatus").textContent = match.status || "UPCOMING";
+  document.getElementById("infoDesc").textContent = match.synopsis || "Stay tuned for live coverage on Match Nova.";
+  document.getElementById("infoTime").textContent = match.time || "Time to be announced";
+  document.getElementById("infoModal").classList.add("open");
+}
+function closeInfo(){ document.getElementById("infoModal").classList.remove("open"); }
+window.closeInfo = closeInfo;
+document.getElementById("infoModal").addEventListener("click", function(e){ if(e.target.id==="infoModal") closeInfo(); });
 function filterMatches(){
   var filtered = allMatches.filter(function(m){
     var matchesCategory = (selectedCategory === "All") || (m.status.toUpperCase() === selectedCategory.toUpperCase());
@@ -180,12 +222,15 @@ function filterMatches(){
   if(!filtered.length){ $grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-secondary);"><span class="material-icons" style="font-size:48px;opacity:.5;">search_off</span><br>No matches found</div>'; return; }
   var f = document.createDocumentFragment();
   filtered.forEach(function(match){
-    var a = document.createElement("a");
+    var a = document.createElement("div");
     a.className = "sky-card";
-    a.href = "?id=" + encodeURIComponent(match.match_id);
     var isLive = (match.status || "").toUpperCase() === "LIVE";
     var fb = "https://ui-avatars.com/api/?name=" + encodeURIComponent(match.title) + "&background=FF7A00&color=fff&rounded=true";
-    a.innerHTML = '<div class="sky-card-media"><span class="sky-status ' + (isLive ? '' : 'upcoming') + '">' + (match.status || 'LIVE') + '</span><img src="' + (match.cover_image || fb) + '" onerror="this.src=\'' + fb + '\'" alt=""><div class="sky-category"><span class="material-icons" style="font-size:13px;">sports_cricket</span><span>Cricket</span></div><div class="sky-language"><span class="material-icons" style="font-size:13px;">schedule</span><span>' + (match.time || '') + '</span></div></div><div class="sky-card-content"><div class="channel-title" title="' + match.title + '">' + match.title + '</div><div class="channel-time">' + (match.synopsis || '') + '</div><div class="watch-button-wrapper"><button class="watch-btn" type="button"><span class="material-icons" style="font-size:18px;">play_arrow</span> ' + (isLive ? 'Watch Live' : 'View Info') + '</button></div></div>';
+    a.innerHTML = '<div class="sky-card-media"><span class="sky-status ' + (isLive ? '' : 'upcoming') + '">' + (match.status || 'LIVE') + '</span><img src="' + (match.cover_image || fb) + '" onerror="this.src=\'' + fb + '\'" alt=""><div class="sky-category"><span class="material-icons" style="font-size:13px;">sports_cricket</span><span>Cricket</span></div><div class="sky-language"><span class="material-icons" style="font-size:13px;">schedule</span><span>' + (match.time || '') + '</span></div></div><div class="sky-card-content"><div class="channel-title" title="' + match.title + '">' + match.title + '</div><div class="channel-time">' + (match.synopsis || '') + '</div><div class="watch-button-wrapper"><button class="watch-btn ' + (isLive ? '' : 'upcoming-btn') + '" type="button"><span class="material-icons" style="font-size:18px;">' + (isLive ? 'play_arrow' : 'info') + '</span> ' + (isLive ? 'Watch Live' : 'View Info') + '</button></div></div>';
+    a.onclick = function(){
+      if(isLive){ location.href = "?id=" + encodeURIComponent(match.match_id); }
+      else { openInfo(match); }
+    };
     f.appendChild(a);
   });
   $grid.appendChild(f);
@@ -238,6 +283,13 @@ async function main(){
   if(!id){ renderList(data); return; }
   var matches=data.Matches||[]; var match=matches.find(function(m){ return m.match_id===id; });
   if(!match){ errMsg("Match Not Found."); return; }
+  // Upcoming match direct link holeo info dekhabe, player e atkabena
+  var isLive = (match.status || "").toUpperCase() === "LIVE";
+  if(!isLive){
+    renderList(data);
+    setTimeout(function(){ openInfo(match); }, 300);
+    return;
+  }
   document.title=match.title+" · Match Nova"; await startPlayer(match);
 }
 document.addEventListener("DOMContentLoaded", main);
