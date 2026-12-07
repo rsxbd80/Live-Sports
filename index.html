@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Live Sports</title>
+<title>Match Nova</title>
 
 <!-- ===== POPUNDER AD ===== -->
 <script data-cfasync="false" src="https://capitalhospitals.org/1/b487ae4135f098686fd6ae164ab3609d"></script>
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://otte.cache.aiv-cdn.net">
 <link rel="dns-prefetch" href="https://otte.cache.aiv-cdn.net">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shaka-player@5.2.4/dist/controls.css">
 
 <style>
@@ -26,18 +26,16 @@ body { font-family:'Inter',sans-serif; background:var(--bg-dark); color:var(--te
 .loading-spinner { border:3px solid rgba(255,255,255,.1); border-top:3px solid var(--prime-blue); border-radius:50%; width:44px; height:44px; animation:spin .8s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
 #overlay p { color:var(--text-secondary); font-size:13px; letter-spacing:.5px; text-align:center; font-weight:500; }
-.sky-header { display:flex; align-items:center; justify-content:space-between; background:var(--surface-dark); padding:12px 24px; border-bottom:1px solid var(--border-light); position:sticky; top:0; z-index:100; gap:16px; }
-.sky-logo { display:flex; align-items:center; gap:8px; font-weight:700; font-size:1.3rem; color:var(--text-primary); text-decoration:none; flex-shrink:0; }
-.sky-logo .material-icons { color:var(--prime-blue); font-size:28px; }
-.search-wrapper { flex:1; max-width:460px; position:relative; display:flex; align-items:center; }
-.search-wrapper .material-icons { position:absolute; left:14px; color:var(--text-secondary); font-size:20px; pointer-events:none; }
-.search-input { width:100%; background:#0f1117; border:1px solid var(--border-light); border-radius:30px; padding:9px 38px 9px 42px; color:var(--text-primary); font-size:.88rem; font-family:inherit; outline:none; user-select:auto; -webkit-user-select:auto; }
+.sky-header { display:flex; align-items:center; justify-content:space-between; background:var(--surface-dark); padding:10px 16px; border-bottom:1px solid var(--border-light); position:sticky; top:0; z-index:100; gap:12px; flex-wrap:nowrap; }
+.sky-logo { display:flex; align-items:center; gap:6px; font-weight:900; font-size:1.25rem; line-height:1; letter-spacing:-0.3px; color:var(--text-primary); text-decoration:none; flex-shrink:0; white-space:nowrap; }
+.sky-logo .material-icons { color:var(--prime-blue); font-size:24px; }
+.sky-logo .logo-text { font-weight:900; text-transform:uppercase; }
+.search-wrapper { flex:1; min-width:0; max-width:460px; position:relative; display:flex; align-items:center; }
+.search-wrapper .material-icons { position:absolute; left:11px; color:var(--text-secondary); font-size:18px; pointer-events:none; }
+.search-input { width:100%; background:#0f1117; border:1px solid var(--border-light); border-radius:30px; padding:7px 28px 7px 34px; color:var(--text-primary); font-size:.82rem; font-family:inherit; outline:none; user-select:auto; -webkit-user-select:auto; }
 .search-input:focus { border-color:var(--prime-blue); box-shadow:0 0 0 3px rgba(255,122,0,.18); }
-.search-clear { position:absolute; right:12px; background:transparent; border:none; color:var(--text-secondary); cursor:pointer; display:none; align-items:center; justify-content:center; padding:0; }
-.search-clear .material-icons { position:static; font-size:18px; }
-.header-right { display:flex; align-items:center; gap:12px; flex-shrink:0; }
-.sky-telegram { background:#229ED9; padding:8px 18px; border-radius:40px; display:flex; align-items:center; gap:8px; text-decoration:none; font-weight:600; color:#fff; font-size:.9rem; white-space:nowrap; }
-.sky-telegram svg { width:18px; height:18px; fill:#fff; flex-shrink:0; }
+.search-clear { position:absolute; right:10px; background:transparent; border:none; color:var(--text-secondary); cursor:pointer; display:none; align-items:center; justify-content:center; padding:0; }
+.search-clear .material-icons { position:static; font-size:16px; }
 .container { max-width:1440px; margin:0 auto; padding:24px; }
 .category-filter-wrapper { position:relative; margin-bottom:20px; }
 .category-filter { display:flex; gap:10px; overflow-x:auto; padding:4px 2px 10px 2px; scroll-behavior:smooth; scrollbar-width:thin; scrollbar-color:var(--border-light) transparent; }
@@ -76,20 +74,19 @@ video.mode-fill { object-fit:fill; } video.mode-cover { object-fit:cover; }
 .ad-box-top { min-height:50px; margin:10px auto 4px auto; }
 .ad-box-bottom { min-height:250px; margin:16px auto; }
 .ad-box iframe, .ad-box img { max-width:100%; }
-@media (max-width:768px) { .sky-header{flex-wrap:wrap; padding:12px 16px;} .search-wrapper{order:3; max-width:100%; width:100%; margin-top:4px;} .grid-layout{grid-template-columns:repeat(2,1fr); gap:12px;} .container{padding:16px 12px;} .sky-card{border-radius:14px;} .sky-card-media{height:110px; padding:10px;} .sky-card-content{padding:12px 10px; gap:8px;} .channel-title{font-size:.8rem;} .watch-btn{padding:7px; font-size:.75rem; gap:4px;} }
+@media (max-width:768px) { .sky-header{padding:9px 12px; gap:10px;} .sky-logo{font-size:1.1rem;} .sky-logo .material-icons{font-size:22px;} .search-input{padding:6px 24px 6px 30px; font-size:.78rem;} .grid-layout{grid-template-columns:repeat(2,1fr); gap:12px;} .container{padding:16px 12px;} .sky-card{border-radius:14px;} .sky-card-media{height:110px; padding:10px;} .sky-card-content{padding:12px 10px; gap:8px;} .channel-title{font-size:.8rem;} .watch-btn{padding:7px; font-size:.75rem; gap:4px;} }
 footer { text-align:center; padding:28px; font-size:.8rem; border-top:1px solid var(--border-light); margin-top:40px; color:var(--text-secondary); }
 </style>
 </head>
 <body>
 
-<div id="overlay"><div class="loading-spinner"></div><p id="loadMsg">Loading Live Sports...</p></div>
+<div id="overlay"><div class="loading-spinner"></div><p id="loadMsg">Loading Match Nova...</p></div>
 <div id="status"></div>
 
 <div id="channel-list">
   <header class="sky-header">
-    <a href="#" class="sky-logo" onclick="location.href=location.pathname;return false;"><span class="material-icons">live_tv</span><span>Live <span style="color:#FF7A00">Sports</span></span></a>
-    <div class="search-wrapper"><span class="material-icons">search</span><input type="text" id="channelSearch" class="search-input" placeholder="Search matches by name..." autocomplete="off" spellcheck="false"><button id="searchClear" class="search-clear"><span class="material-icons">close</span></button></div>
-    <div class="header-right"><a href="https://t.me/rslivetv" target="_blank" class="sky-telegram"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.25.38-.51 1.05-.78 4.12-1.79 6.87-2.97 8.25-3.55 3.93-1.65 4.74-1.94 5.27-1.95.12 0 .39.03.56.17.14.12.18.28.2.45-.02.07-.02.13-.04.2z"/></svg><span>Telegram</span></a></div>
+    <a href="#" class="sky-logo" onclick="location.href=location.pathname;return false;"><span class="material-icons">live_tv</span><span class="logo-text">Match <span style="color:#FF7A00">Nova</span></span></a>
+    <div class="search-wrapper"><span class="material-icons">search</span><input type="text" id="channelSearch" class="search-input" placeholder="Search matches..." autocomplete="off" spellcheck="false"><button id="searchClear" class="search-clear"><span class="material-icons">close</span></button></div>
   </header>
 
   <!-- ===== HEADER ER NICHE - 320x50 BANNER ===== -->
@@ -113,7 +110,7 @@ footer { text-align:center; padding:28px; font-size:.8rem; border-top:1px solid 
     </div>
   </main>
 
-  <footer><span class="material-icons" style="font-size:1rem;vertical-align:middle;">info</span><span>Live Sports • RS Live Team</span><br><span style="opacity:.6;">© Live Sports · Watch via Chrome Browser</span><br><a href="https://t.me/rslivetv" target="_blank" style="color:#229ED9;text-decoration:none;font-weight:600;">Join Telegram @rslivetv</a></footer>
+  <footer><span class="material-icons" style="font-size:1rem;vertical-align:middle;">info</span><span>Match Nova • RS Live Team</span><br><span style="opacity:.6;">© Match Nova · Watch via Chrome Browser</span><br><a href="https://t.me/rslivetv" target="_blank" style="color:#229ED9;text-decoration:none;font-weight:600;">Join Telegram @rslivetv</a></footer>
 </div>
 
 <div id="pc"><video id="v" playsinline webkit-playsinline preload="none" x5-video-player-type="h5" x5-video-player-fullscreen="true"></video></div>
@@ -237,14 +234,14 @@ async function startPlayer(match){
 }
 async function main(){
   var id=getMatchId(), data;
-  try{ setMsg("Fetching Live Sports"); data=await loadData(); }catch(e){ errMsg("Connection Error. Please Check Your Internet."); return; }
+  try{ setMsg("Fetching Match Nova"); data=await loadData(); }catch(e){ errMsg("Connection Error. Please Check Your Internet."); return; }
   if(!id){ renderList(data); return; }
   var matches=data.Matches||[]; var match=matches.find(function(m){ return m.match_id===id; });
   if(!match){ errMsg("Match Not Found."); return; }
-  document.title=match.title+" · Live Sports"; await startPlayer(match);
+  document.title=match.title+" · Match Nova"; await startPlayer(match);
 }
 document.addEventListener("DOMContentLoaded", main);
 })();
 </script>
 </body>
-  </html>
+</html>
